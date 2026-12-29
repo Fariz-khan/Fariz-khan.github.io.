@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>Electricity Bill Calculator by Fariz Khan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;display:grid;place-items:center;background:linear-gradient(135deg,#eaf3fb,#f8fbff,#e8f5f1);font-family:Arial, sans-serif;color:#102a43}.wrap{width:min(100%,520px)}header{text-align:center;margin-bottom:20px}.logo{margin:auto auto 12px;width:58px;height:58px;border-radius:18px;background:linear-gradient(145deg,#1769aa,#16845b);color:white;display:grid;place-items:center;font-size:28px}h1{font-size:clamp(25px,5vw,34px);margin:0}.sub{color:#62748a;margin:9px 0 0}.card{background:white;border:1px solid #e2ebf3;border-radius:22px;padding:clamp(20px,5vw,30px);box-shadow:0 18px 55px #183b5614}.heading{font-weight:bold;margin:0 0 18px}.field{margin-bottom:17px}label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}input{width:100%;padding:13px 14px;border:1px solid #d9e4ef;border-radius:11px;font-size:15px;outline:none}input:focus{border-color:#1769aa;box-shadow:0 0 0 3px #1769aa18}.hint,.note{font-size:12px;color:#62748a;line-height:1.5}.hint{margin-top:6px}button{width:100%;padding:14px;border:0;border-radius:12px;background:#1769aa;color:white;font-size:15px;font-weight:bold;cursor:pointer}button:hover{background:#10588f}.result{display:none;margin-top:22px;padding:20px;border-radius:16px;background:#eff9f4;border:1px solid #ccebd9}.result.show{display:block}.tag{font-size:12px;color:#42735c;font-weight:bold;text-transform:uppercase}.amount{font-size:34px;color:#16845b;font-weight:800;margin-top:5px}.receipt{border-top:1px solid #cce5d6;margin-top:16px;padding-top:12px}.line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:13px;color:#365b49}.line strong{text-align:right;color:#173e2c}.error{display:none;color:#b42318;font-size:12px}.error.show{display:block}.note{text-align:center;margin:17px 5px 0}footer{text-align:center;color:#718096;font-size:12px;margin-top:18px}@media print{body{background:white;padding:0}.wrap{width:100%}header,form,.note,footer{display:none!important}.card{border:0;box-shadow:none}.result{display:block!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div class="logo">⚡</div><h1>Electricity Bill Calculator</h1><p class="sub">by Fariz Khan</p></header>
+<section class="card">
+<p class="heading">Enter your electricity details</p>
+<form id="billForm">
+<div class="field"><label for="customer">Customer name</label><input id="customer" type="text" placeholder="Enter your name"></div>
+<div class="field"><label for="units">Units consumed (kWh)</label><input id="units" type="number" min="0" step="any" placeholder="Example: 150" required></div>
+<div class="field"><label for="rate">Price per unit (₹)</label><input id="rate" type="number" min="0" step="any" placeholder="Example: 5" required><div class="hint">Enter the rate shown on your electricity tariff or bill.</div></div>
+<button type="submit">Calculate Bill</button><p class="error" id="error" role="alert"></p>
+</form>
+<section class="result" id="result" aria-live="polite"><div class="tag">Estimated total bill</div><div class="amount" id="total">₹0.00</div><div class="receipt">
+<div class="line"><span>Customer</span><strong id="resultName">—</strong></div>
+<div class="line"><span>Units consumed</span><strong id="resultUnits">0 kWh</strong></div>
+<div class="line"><span>Price per unit</span><strong id="resultRate">₹0.00</strong></div>
+<div class="line"><span>Calculation</span><strong id="calculation">0 × 0</strong></div></div>
+<button type="button" id="printBtn" style="margin-top:16px;background:#16845b">Print bill</button></section>
+</section>
+<p class="note">This gives an estimate using a simple per-unit rate. Actual electricity bills may also include slab rates, fixed charges, taxes, duties, or other adjustments.</p>
+<footer>Made by Fariz Khan · Electricity Bill Calculator</footer>
+</main>
+<script>
+const form=document.getElementById('billForm'),result=document.getElementById('result'),error=document.getElementById('error');
+form.addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('customer').value.trim()||'Not provided',u=document.getElementById('units').value,r=document.getElementById('rate').value,units=Number(u),rate=Number(r);
+if(u===''||r===''||!Number.isFinite(units)||!Number.isFinite(rate)||units<0||rate<0){error.textContent='Please enter valid non-negative values for units and price per unit.';error.classList.add('show');result.classList.remove('show');return}
+error.classList.remove('show');const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:2}).format(n);
+document.getElementById('total').textContent=money(units*rate);document.getElementById('resultName').textContent=name;document.getElementById('resultUnits').textContent=units+' kWh';document.getElementById('resultRate').textContent=money(rate);document.getElementById('calculation').textContent=units+' × '+money(rate);result.classList.add('show')});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+</script>
+</body></html>
